@@ -11,7 +11,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center pt-20 pb-16 bg-white"
+      className="min-h-screen flex items-center justify-center pt-16 pb-12 bg-white"
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center">
@@ -34,13 +34,13 @@ export default function Hero() {
 
           {/* Subtitle */}
           <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto mb-10">
-            Connect with top employers, discover your perfect role, and unlock 
-            opportunities that match your skills and aspirations. Your next career 
+            Connect with top employers, discover your perfect role, and unlock
+            opportunities that match your skills and aspirations. Your next career
             move starts here.
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
             <button
               className="bg-orange-500 hover:bg-orange-600 text-white rounded-full px-8 py-4 text-lg font-semibold shadow-lg shadow-orange-500/30 transition-colors flex items-center gap-2"
               onClick={() => scrollToSection('#jobs')}

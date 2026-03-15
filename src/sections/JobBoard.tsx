@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { 
-  MapPin, 
-  Clock, 
-  DollarSign, 
+import {
+  MapPin,
+  Clock,
+  DollarSign,
   Briefcase,
   Star,
   Filter,
@@ -14,6 +14,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
+import { toast } from 'sonner';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -138,8 +139,30 @@ export default function JobBoard() {
     return () => ctx.revert();
   }, []);
 
+  const handleApply = (jobTitle: string, company: string) => {
+    const subject = encodeURIComponent(`Application for ${jobTitle} at ${company}`);
+    const body = encodeURIComponent(
+      `Hi BKS Career Growth Team,\n\nI am writing to apply for the ${jobTitle} position at ${company}.\n\nPlease find my resume and details attached.\n\nBest regards,\n[Your Name]`
+    );
+    window.location.href = `mailto:bkscareergrowth@gmail.com?subject=${subject}&body=${body}`;
+
+    toast.success('Opening Email Client', {
+      description: `Drafting application for ${jobTitle}.`
+    });
+  };
+
+  const handleViewAll = () => {
+    setActiveCategory('All');
+    setSearchQuery('');
+    const element = document.querySelector('#jobs');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    toast.success('Showing all jobs');
+  };
+
   const filteredJobs = jobs.filter(job => {
-    const matchesCategory = activeCategory === 'All' || 
+    const matchesCategory = activeCategory === 'All' ||
       job.tags.some(tag => tag.toLowerCase().includes(activeCategory.toLowerCase()));
     const matchesSearch = job.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       job.company.toLowerCase().includes(searchQuery.toLowerCase());
@@ -150,14 +173,14 @@ export default function JobBoard() {
     <section
       ref={sectionRef}
       id="jobs"
-      className="relative py-24 sm:py-32 overflow-hidden"
+      className="relative py-16 sm:py-20 overflow-hidden"
     >
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-orange-500/5 to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="jobs-header text-center mb-12">
+        <div className="jobs-header text-center mb-10">
           <span className="inline-block px-4 py-2 rounded-full bg-orange-500/10 text-orange-500 text-sm font-medium mb-4">
             Job Board
           </span>
@@ -166,13 +189,13 @@ export default function JobBoard() {
             <span className="gradient-text"> Dream Job</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Browse thousands of opportunities from top companies. 
+            Browse thousands of opportunities from top companies.
             Filter by category, location, and experience level.
           </p>
         </div>
 
         {/* Search & Filter */}
-        <div className="flex flex-col sm:flex-row gap-4 mb-10">
+        <div className="flex flex-col sm:flex-row gap-4 mb-8">
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <Input
@@ -184,6 +207,7 @@ export default function JobBoard() {
           </div>
           <Button
             variant="outline"
+            onClick={() => toast.info('Advanced filtering coming soon!')}
             className="h-12 px-6 rounded-full border-2 hover:bg-orange-500/10 hover:border-orange-500"
           >
             <Filter className="w-5 h-5 mr-2" />
@@ -192,18 +216,17 @@ export default function JobBoard() {
         </div>
 
         {/* Categories */}
-        <div className="flex flex-wrap gap-2 mb-10 justify-center">
+        <div className="flex flex-wrap gap-2 mb-8 justify-center">
           {categories.map((category) => (
             <Button
               key={category}
               variant={activeCategory === category ? 'default' : 'outline'}
               size="sm"
               onClick={() => setActiveCategory(category)}
-              className={`rounded-full px-5 transition-all duration-300 ${
-                activeCategory === category
-                  ? 'bg-orange-500 hover:bg-orange-600 text-white'
-                  : 'hover:bg-orange-500/10 hover:border-orange-500 hover:text-orange-500'
-              }`}
+              className={`rounded-full px-5 transition-all duration-300 ${activeCategory === category
+                ? 'bg-orange-500 hover:bg-orange-600 text-white'
+                : 'hover:bg-orange-500/10 hover:border-orange-500 hover:text-orange-500'
+                }`}
             >
               {category}
             </Button>
@@ -269,6 +292,10 @@ export default function JobBoard() {
                 </div>
                 <Button
                   size="sm"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleApply(job.title, job.company);
+                  }}
                   className="rounded-full bg-orange-500 hover:bg-orange-600 text-white opacity-0 group-hover:opacity-100 transition-opacity"
                 >
                   Apply
@@ -279,11 +306,11 @@ export default function JobBoard() {
           ))}
         </div>
 
-        {/* View All Button */}
         <div className="text-center mt-10">
           <Button
             size="lg"
             variant="outline"
+            onClick={handleViewAll}
             className="rounded-full px-8 border-2 hover:bg-orange-500/10 hover:border-orange-500 hover:text-orange-500 transition-all"
           >
             View All Jobs

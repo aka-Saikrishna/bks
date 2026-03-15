@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { 
-  Search, 
-  FileText, 
-  Users, 
-  TrendingUp, 
-  MessageSquare, 
+import {
+  Search,
+  FileText,
+  Users,
+  TrendingUp,
+  MessageSquare,
   Award,
   ArrowRight
 } from 'lucide-react';
@@ -17,38 +17,38 @@ gsap.registerPlugin(ScrollTrigger);
 const services = [
   {
     icon: Search,
-    title: 'Job Search',
-    description: 'Access thousands of curated job opportunities from top companies worldwide. Filter by role, location, and salary.',
+    title: 'Training and Placement',
+    description: 'Comprehensive training programs combined with dedicated placement assistance to launch your career.',
     color: 'from-orange-500 to-orange-600',
   },
   {
     icon: FileText,
-    title: 'Resume Building',
-    description: 'Get expert help crafting a professional resume that stands out to recruiters and passes ATS systems.',
+    title: 'Mini Projects',
+    description: 'Hands-on experience with WordPress, digital marketing, graphic design, and other practical mini-projects.',
     color: 'from-amber-500 to-orange-500',
   },
   {
     icon: Users,
-    title: 'Career Coaching',
-    description: 'One-on-one sessions with industry experts to guide your career decisions and growth strategy.',
+    title: 'Software & Mobile App Development',
+    description: 'Custom software solutions and engaging mobile applications built with modern technologies.',
     color: 'from-orange-600 to-red-500',
   },
   {
     icon: TrendingUp,
-    title: 'Skill Development',
-    description: 'Personalized learning paths and resources to help you acquire in-demand skills for your target roles.',
+    title: 'Project Management & Outsourcing',
+    description: 'Expert oversight for your projects and reliable outsourcing services to scale your operations.',
     color: 'from-red-500 to-orange-500',
   },
   {
     icon: MessageSquare,
-    title: 'Interview Prep',
-    description: 'Mock interviews and feedback sessions to help you ace your next job interview with confidence.',
+    title: 'Technical Consultant',
+    description: 'Strategic technical guidance to optimize your IT infrastructure and business processes.',
     color: 'from-orange-500 to-amber-500',
   },
   {
     icon: Award,
-    title: 'Salary Negotiation',
-    description: 'Expert guidance on negotiating the best compensation package for your skills and experience.',
+    title: 'Skill Development Programs',
+    description: 'Targeted programs designed to upgrade your technical and soft skills for the modern workplace.',
     color: 'from-amber-600 to-orange-600',
   },
 ];
@@ -103,7 +103,7 @@ export default function Services() {
     <section
       ref={sectionRef}
       id="services"
-      className="relative py-24 sm:py-32 overflow-hidden"
+      className="relative py-16 sm:py-20 overflow-hidden"
     >
       {/* Background Decoration */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -111,7 +111,7 @@ export default function Services() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="services-header text-center mb-16">
+        <div className="services-header text-center mb-12">
           <span className="inline-block px-4 py-2 rounded-full bg-orange-500/10 text-orange-500 text-sm font-medium mb-4">
             Our Services
           </span>
@@ -121,13 +121,13 @@ export default function Services() {
             <span className="gradient-text">Advance Your Career</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            From job searching to salary negotiation, we provide comprehensive 
+            From job searching to salary negotiation, we provide comprehensive
             support at every stage of your professional journey.
           </p>
         </div>
 
         {/* Services Grid */}
-        <div 
+        <div
           ref={cardsRef}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
@@ -152,10 +152,18 @@ export default function Services() {
               {/* Link */}
               <Button
                 variant="ghost"
-                className="p-0 h-auto text-orange-500 hover:text-orange-600 hover:bg-transparent group/btn"
+                onClick={() => {
+                  const element = document.querySelector('#contact');
+                  if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                    // Pre-fill subject if possible, though React state lives in Contact component.
+                    // A simple scroll works well for a static SPA feeling.
+                  }
+                }}
+                className="p-0 h-auto text-orange-500 hover:text-orange-600 hover:bg-transparent group/btn z-10 block"
               >
                 Learn More
-                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                <ArrowRight className="ml-2 inline-block w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
               </Button>
 
               {/* Hover Glow */}

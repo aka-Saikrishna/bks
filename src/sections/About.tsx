@@ -6,9 +6,9 @@ import { Check, Target, Heart, Zap } from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
-  { value: 50000, suffix: '+', label: 'Candidates Placed' },
-  { value: 10000, suffix: '+', label: 'Active Jobs' },
-  { value: 500, suffix: '+', label: 'Partner Companies' },
+  { value: 50, suffix: '+', label: 'Candidates Placed' },
+  { value: 100, suffix: '+', label: 'Active Jobs' },
+  { value: 10, suffix: '+', label: 'Partner Companies' },
   { value: 95, suffix: '%', label: 'Success Rate' },
 ];
 
@@ -136,14 +136,14 @@ export default function About() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative py-24 sm:py-32 overflow-hidden"
+      className="relative py-16 sm:py-20 overflow-hidden"
     >
       {/* Background */}
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl -translate-y-1/2 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="about-header text-center mb-16">
+        <div className="about-header text-center mb-12">
           <span className="inline-block px-4 py-2 rounded-full bg-orange-500/10 text-orange-500 text-sm font-medium mb-4">
             About Us
           </span>
@@ -153,13 +153,13 @@ export default function About() {
             <span className="gradient-text">Transforming Lives</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            For over a decade, BKS Career Growth has been the bridge between 
+            Since our inception, BKS Career Growth has been the bridge between
             talented professionals and their dream careers.
           </p>
         </div>
 
         {/* Stats */}
-        <div className="stats-grid grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+        <div className="stats-grid grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
           {stats.map((stat, index) => (
             <div
               key={index}
@@ -172,7 +172,7 @@ export default function About() {
         </div>
 
         {/* Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           {/* Left - Values */}
           <div className="values-grid space-y-6">
             <h3 className="text-2xl font-bold text-foreground mb-6">

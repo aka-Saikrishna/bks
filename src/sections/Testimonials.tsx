@@ -9,37 +9,33 @@ gsap.registerPlugin(ScrollTrigger);
 const testimonials = [
   {
     id: 1,
-    name: 'Sarah Mitchell',
+    name: 'Karthik Reddy',
     role: 'Software Engineer',
-    company: 'Google',
-    image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face',
+    company: 'TCS',
     content: 'BKS Career Growth completely transformed my job search. Within 3 weeks, I had multiple offers from top tech companies. Their personalized approach and industry connections are unmatched.',
     rating: 5,
   },
   {
     id: 2,
-    name: 'Michael Chen',
+    name: 'Srinivasa Rao',
     role: 'Product Manager',
-    company: 'Meta',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
+    company: 'Infosys',
     content: 'The career coaching sessions were invaluable. They helped me identify my strengths and position myself effectively. I landed my dream role with a 40% salary increase!',
     rating: 5,
   },
   {
     id: 3,
-    name: 'Emily Rodriguez',
+    name: 'Venkata Lakshmi',
     role: 'UX Designer',
-    company: 'Apple',
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
+    company: 'Tech Mahindra',
     content: 'From resume building to interview prep, BKS supported me every step of the way. Their attention to detail and genuine care for candidates sets them apart.',
     rating: 5,
   },
   {
     id: 4,
-    name: 'David Park',
+    name: 'Harsha Vardhan',
     role: 'Data Scientist',
-    company: 'Netflix',
-    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face',
+    company: 'Wipro',
     content: 'The job matching algorithm is incredibly accurate. I only interviewed for roles that were truly aligned with my skills and career goals. Highly recommend!',
     rating: 5,
   },
@@ -98,14 +94,14 @@ export default function Testimonials() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-24 sm:py-32 overflow-hidden"
+      className="relative py-16 sm:py-20 overflow-hidden"
     >
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-orange-500/5 via-transparent to-orange-500/5 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="testimonials-header text-center mb-16">
+        <div className="testimonials-header text-center mb-12">
           <span className="inline-block px-4 py-2 rounded-full bg-orange-500/10 text-orange-500 text-sm font-medium mb-4">
             Testimonials
           </span>
@@ -144,11 +140,6 @@ export default function Testimonials() {
               {/* Author */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <img
-                    src={testimonials[currentIndex].image}
-                    alt={testimonials[currentIndex].name}
-                    className="w-14 h-14 rounded-full object-cover ring-2 ring-orange-500/30"
-                  />
                   <div>
                     <div className="font-semibold text-foreground">
                       {testimonials[currentIndex].name}
@@ -188,11 +179,10 @@ export default function Testimonials() {
               <button
                 key={index}
                 onClick={() => setCurrentIndex(index)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  index === currentIndex
-                    ? 'w-8 bg-orange-500'
-                    : 'bg-orange-500/30 hover:bg-orange-500/50'
-                }`}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${index === currentIndex
+                  ? 'w-8 bg-orange-500'
+                  : 'bg-orange-500/30 hover:bg-orange-500/50'
+                  }`}
               />
             ))}
           </div>

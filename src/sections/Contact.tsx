@@ -13,27 +13,27 @@ const contactInfo = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'hello@bkscareer.com',
-    href: 'mailto:hello@bkscareer.com',
+    value: 'bkscareergrowth@gmail.com',
+    href: 'mailto:bkscareergrowth@gmail.com',
   },
   {
     icon: Phone,
     label: 'Phone',
-    value: '+1 (555) 123-4567',
-    href: 'tel:+15551234567',
+    value: '+91 6281192251',
+    href: 'tel:+916281192251',
   },
   {
     icon: MapPin,
     label: 'Address',
-    value: '123 Career Street, San Francisco, CA 94102',
-    href: '#',
+    value: '5th floor, Jayasudha heights, Chanda Naik Nagar, Madhapur, Hyderabad,Telangana 500081',
+    href: '#'
   },
 ];
 
 const socialLinks = [
   { icon: Linkedin, href: '#', label: 'LinkedIn' },
   { icon: Twitter, href: '#', label: 'Twitter' },
-  { icon: Instagram, href: '#', label: 'Instagram' },
+  { icon: Instagram, href: 'https://instagram.com/bkscareer_growth', label: 'Instagram' },
 ];
 
 export default function Contact() {
@@ -94,6 +94,22 @@ export default function Contact() {
           },
         }
       );
+
+      gsap.fromTo(
+        '.contact-map',
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.contact-map',
+            start: 'top 85%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -101,8 +117,19 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success('Message Sent!', {
-      description: 'We\'ll get back to you within 24 hours.',
+
+    // Construct mailto link
+    const mailtoLink = `mailto:bkscareergrowth@gmail.com?subject=${encodeURIComponent(
+      formData.subject
+    )}&body=${encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    )}`;
+
+    // Programmatically open the link
+    window.location.href = mailtoLink;
+
+    toast.success('Opening Email Client!', {
+      description: 'Please send the email to complete your message.',
     });
     setFormData({ name: '', email: '', subject: '', message: '' });
   };
@@ -111,14 +138,14 @@ export default function Contact() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative py-24 sm:py-32 overflow-hidden"
+      className="relative py-16 sm:py-20 overflow-hidden"
     >
       {/* Background */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="contact-header text-center mb-16">
+        <div className="contact-header text-center mb-12">
           <span className="inline-block px-4 py-2 rounded-full bg-orange-500/10 text-orange-500 text-sm font-medium mb-4">
             Contact Us
           </span>
@@ -128,13 +155,13 @@ export default function Contact() {
             <span className="gradient-text">Career Journey</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ready to take the next step? Reach out to us and let's discuss 
+            Ready to take the next step? Reach out to us and let's discuss
             how we can help accelerate your career growth.
           </p>
         </div>
 
         {/* Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           {/* Form */}
           <div className="contact-form glass-effect rounded-2xl p-8">
             <h3 className="text-xl font-semibold text-foreground mb-6">
@@ -249,21 +276,25 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* CTA Card */}
-            <div className="glass-effect rounded-2xl p-8 bg-gradient-to-br from-orange-500/10 to-orange-600/10 border-orange-500/20">
-              <h3 className="text-xl font-semibold text-foreground mb-3">
-                Ready to get started?
-              </h3>
-              <p className="text-muted-foreground mb-6">
-                Book a free consultation with one of our career experts today.
-              </p>
-              <Button
-                size="lg"
-                className="w-full bg-orange-500 hover:bg-orange-600 text-white rounded-xl h-12 font-semibold"
-              >
-                Book Free Consultation
-              </Button>
-            </div>
+          </div>
+        </div>
+
+        {/* Google Maps Location (Full Width) */}
+        <div className="contact-map glass-effect rounded-2xl p-8 overflow-hidden relative">
+          <h3 className="text-xl font-semibold text-foreground mb-6">
+            Our Location
+          </h3>
+          <div className="w-full h-80 sm:h-96 rounded-xl overflow-hidden shadow-inner border border-white/20">
+            <iframe
+              src="https://maps.google.com/maps?q=BKS%20Career%20Growth,Madhapur,Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen={true}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="BKS Career Growth Location"
+            ></iframe>
           </div>
         </div>
       </div>

@@ -37,28 +37,24 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
           ? 'bg-white/80 backdrop-blur-lg py-3 shadow-lg'
           : 'bg-transparent py-5'
-      }`}
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a 
-            href="#home" 
+          <a
+            href="#home"
             onClick={(e) => { e.preventDefault(); scrollToSection('#home'); }}
             className="flex items-center gap-3 group"
           >
-            <img 
-              src="/logo.png" 
-              alt="BKS Career Growth" 
-              className="h-10 w-auto transition-transform duration-300 group-hover:scale-105"
+            <img
+              src="/logo.png"
+              alt="BKS Career Growth"
+              className="h-16 w-auto transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="hidden sm:block text-lg font-semibold text-gray-900">
-              BKS Career
-            </span>
           </a>
 
           {/* Desktop Navigation */}
@@ -111,9 +107,8 @@ export default function Navigation() {
 
         {/* Mobile Menu */}
         <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ${
-            isMobileMenuOpen ? 'max-h-80 mt-4' : 'max-h-0'
-          }`}
+          className={`md:hidden overflow-hidden transition-all duration-300 ${isMobileMenuOpen ? 'max-h-80 mt-4' : 'max-h-0'
+            }`}
         >
           <div className="bg-white/80 backdrop-blur-lg rounded-2xl p-4 space-y-2 border border-gray-200">
             {navLinks.map((link) => (
